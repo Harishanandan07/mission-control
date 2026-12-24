@@ -1,0 +1,15 @@
+{"ts":"2026-12-24T08:29:17.066Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"start","status":"start","detail":"shorten() changes text that is already short enough"}
+{"ts":"2026-12-24T08:29:17.067Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"list_files","status":"ok","detail":"."}
+{"ts":"2026-12-24T08:29:17.068Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"read_file","status":"ok","detail":"strkit/text.py lines 1-end"}
+{"ts":"2026-12-24T08:29:17.069Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"edit_file","status":"ok","detail":"strkit/text.py"}
+{"ts":"2026-12-24T08:29:17.069Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"start","detail":"running tests in the cage"}
+{"ts":"2026-12-24T08:29:17.120Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"fail","detail":"failed in 49 ms"}
+{"ts":"2026-12-24T08:29:17.121Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"start","detail":"running tests in the cage"}
+{"ts":"2026-12-24T08:29:17.167Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"fail","detail":"failed in 45 ms"}
+{"ts":"2026-12-24T08:29:17.168Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"retry","status":"start","detail":"attempt 2 of 3"}
+{"ts":"2026-12-24T08:29:17.168Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"start","detail":"running tests in the cage"}
+{"ts":"2026-12-24T08:29:17.212Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"fail","detail":"failed in 41 ms"}
+{"ts":"2026-12-24T08:29:17.212Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"retry","status":"start","detail":"attempt 3 of 3"}
+{"ts":"2026-12-24T08:29:17.213Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"start","detail":"running tests in the cage"}
+{"ts":"2026-12-24T08:29:17.262Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"kage","stage":"run_tests","status":"fail","detail":"failed in 46 ms"}
+{"ts":"2026-12-24T08:29:17.262Z","run_id":"r-20261224-082917-a111","bug_id":"strkit-001","component":"agent","stage":"finish","status":"fail","detail":"script ended"}

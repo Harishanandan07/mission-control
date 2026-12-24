@@ -1,0 +1,119 @@
+{
+  "model": "scripted",
+  "note": "Sample data: 4 runs from a real scripted PatchPilot bench + 5 handcrafted runs. Not a model benchmark.",
+  "started": "2026-12-23T14:12:05.210Z",
+  "finished": "2026-12-24T08:29:17.265Z",
+  "total": 9,
+  "fixed": 6,
+  "success_rate": 0.6667,
+  "by_operator": {
+    "DROP_GUARD": {
+      "total": 2,
+      "fixed": 0
+    },
+    "ARITH_SWAP": {
+      "total": 2,
+      "fixed": 1
+    },
+    "CMP_SWAP": {
+      "total": 2,
+      "fixed": 2
+    },
+    "OFF_BY_ONE": {
+      "total": 2,
+      "fixed": 2
+    },
+    "RETURN_NONE": {
+      "total": 1,
+      "fixed": 1
+    }
+  },
+  "by_seed": {
+    "datekit": {
+      "total": 2,
+      "fixed": 0
+    },
+    "listkit": {
+      "total": 1,
+      "fixed": 1
+    },
+    "mathkit": {
+      "total": 3,
+      "fixed": 3
+    },
+    "strkit": {
+      "total": 2,
+      "fixed": 1
+    },
+    "textstats": {
+      "total": 1,
+      "fixed": 1
+    }
+  },
+  "runs": [
+    {
+      "bug_id": "datekit-003",
+      "fixed": false,
+      "tries": 3,
+      "tool_calls": 21,
+      "duration_s": 51.4
+    },
+    {
+      "bug_id": "datekit-005",
+      "fixed": false,
+      "tries": 1,
+      "tool_calls": 3,
+      "duration_s": 28.3,
+      "error": "Gemini API: HTTP 429 RESOURCE_EXHAUSTED"
+    },
+    {
+      "bug_id": "listkit-004",
+      "fixed": true,
+      "tries": 1,
+      "tool_calls": 8,
+      "duration_s": 25.2
+    },
+    {
+      "bug_id": "mathkit-001",
+      "fixed": true,
+      "tries": 1,
+      "tool_calls": 6,
+      "duration_s": 0.07
+    },
+    {
+      "bug_id": "mathkit-002",
+      "fixed": true,
+      "tries": 2,
+      "tool_calls": 8,
+      "duration_s": 0.12
+    },
+    {
+      "bug_id": "mathkit-003",
+      "fixed": true,
+      "tries": 1,
+      "tool_calls": 6,
+      "duration_s": 0.05
+    },
+    {
+      "bug_id": "strkit-001",
+      "fixed": false,
+      "tries": 3,
+      "tool_calls": 7,
+      "duration_s": 0.2
+    },
+    {
+      "bug_id": "strkit-003",
+      "fixed": true,
+      "tries": 1,
+      "tool_calls": 6,
+      "duration_s": 16.7
+    },
+    {
+      "bug_id": "textstats-002",
+      "fixed": true,
+      "tries": 3,
+      "tool_calls": 17,
+      "duration_s": 54.1
+    }
+  ]
+}

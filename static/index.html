@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control · PatchPilot dashboard</title>
+  <meta name="description" content="Live view of PatchPilot runs and benchmark results.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l6 3.5v7L8 15l-6-3.5v-7z' fill='%233ddc84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#feed">Skip to the live feed</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l6 3.5v7L8 15l-6-3.5v-7z"/></svg>
+    <div>
+      <h1>Mission Control</h1>
+      <p class="sub">Live view of PatchPilot runs and benchmark results</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span id="demo-badge" class="badge badge-demo" hidden>DEMO REPLAY</span>
+    <span id="conn" class="conn conn-wait" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="conn-text">connecting</span></span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Row 1: the pipeline of the selected run ============ -->
+  <section class="panel pipeline-panel" aria-labelledby="p-title">
+    <div class="pipeline-head">
+      <div class="run-meta">
+        <div class="run-line">
+          <h2 id="p-title">Pipeline</h2>
+          <span id="run-status" class="pill pill-idle">no run</span>
+          <span id="bench-chip" class="chip-bench" hidden>benchmark run</span>
+        </div>
+        <div class="run-line">
+          <span id="run-bug" class="run-bug">—</span>
+          <span id="run-id" class="mono muted">waiting for a run</span>
+          <span id="run-try" class="muted"></span>
+        </div>
+      </div>
+      <div id="banner" class="banner banner-idle" role="status" aria-live="assertive">
+        <span class="banner-icon" aria-hidden="true"></span>
+        <span class="banner-body"><span id="banner-text">AWAITING RESULT</span><small id="banner-sub">the verdict appears when the run finishes</small></span>
+      </div>
+    </div>
+    <!--
+      Each stage card is an <li class="step" data-step="…">. app.js only switches its class
+      (idle / active / passed / failed) and fills in the text; style.css does the
+      look, so the layout and the logic stay separate.
+    -->
+    <ol id="pipeline" class="pipeline" aria-label="Pipeline stages of the selected run">
+        <li class="step idle" data-step="issue">
+          <div class="stage-top"><span class="stage-num">01</span><span class="stage-state"><span class="stage-icon" aria-hidden="true"></span><span class="state-text">idle</span></span></div>
+          <h3 class="stage-title">Issue</h3>
+          <div class="stage-role">bug report</div>
+          <div class="stage-detail">waiting for a bug</div>
+          <div class="stage-count"></div>
+        </li>
+        <li class="arrow" data-to="agent" aria-hidden="true"><svg viewBox="0 0 40 16"><path class="arrow-line" d="M2 8h30"/><path class="arrow-head" d="M28 3l7 5-7 5"/></svg></li>
+        <li class="step idle" data-step="agent">
+          <div class="stage-top"><span class="stage-num">02</span><span class="stage-state"><span class="stage-icon" aria-hidden="true"></span><span class="state-text">idle</span></span></div>
+          <h3 class="stage-title">Agent</h3>
+          <div class="stage-role">PatchPilot · LLM + tools</div>
+          <div class="stage-detail">not started</div>
+          <div class="stage-count"></div>
+        </li>
+        <li class="arrow" data-to="edit" aria-hidden="true"><svg viewBox="0 0 40 16"><path class="arrow-line" d="M2 8h30"/><path class="arrow-head" d="M28 3l7 5-7 5"/></svg></li>
+        <li class="step idle" data-step="edit">
+          <div class="stage-top"><span class="stage-num">03</span><span class="stage-state"><span class="stage-icon" aria-hidden="true"></span><span class="state-text">idle</span></span></div>
+          <h3 class="stage-title">Edit</h3>
+          <div class="stage-role">code change</div>
+          <div class="stage-detail">no edits yet</div>
+          <div class="stage-count"></div>
+        </li>
+        <li class="arrow" data-to="tests" aria-hidden="true"><svg viewBox="0 0 40 16"><path class="arrow-line" d="M2 8h30"/><path class="arrow-head" d="M28 3l7 5-7 5"/></svg></li>
+        <li class="step idle" data-step="tests">
+          <div class="stage-top"><span class="stage-num">04</span><span class="stage-state"><span class="stage-icon" aria-hidden="true"></span><span class="state-text">idle</span></span></div>
+          <h3 class="stage-title">Tests in Kage</h3>
+          <div class="stage-role">sandboxed test run</div>
+          <div class="stage-detail">not run yet</div>
+          <div class="stage-count"></div>
+        </li>
+        <li class="arrow" data-to="result" aria-hidden="true"><svg viewBox="0 0 40 16"><path class="arrow-line" d="M2 8h30"/><path class="arrow-head" d="M28 3l7 5-7 5"/></svg></li>
+        <li class="step idle" data-step="result">
+          <div class="stage-top"><span class="stage-num">05</span><span class="stage-state"><span class="stage-icon" aria-hidden="true"></span><span class="state-text">idle</span></span></div>
+          <h3 class="stage-title">Result</h3>
+          <div class="stage-role">fix approved?</div>
+          <div class="stage-detail">waiting for the run to finish</div>
+          <div class="stage-count"></div>
+        </li>
+    </ol>
+  </section>
+
+  <!-- ============ Row 2: the live feed and the files ============ -->
+  <section class="grid-top">
+
+    <section class="panel feed-panel" aria-labelledby="feed-title">
+      <div class="panel-head">
+        <h2 id="feed-title">Live run feed</h2>
+        <div class="head-tools">
+          <span id="replay-note" class="muted small" hidden>replaying</span>
+          <button id="skip-btn" class="btn" type="button" hidden>Show all</button>
+          <button id="follow-btn" class="btn btn-toggle" type="button" aria-pressed="true" title="Jump to each new run as it starts">Follow live</button>
+        </div>
+      </div>
+      <ol id="feed" class="feed" role="log" aria-label="Events of the selected run" tabindex="0"></ol>
+      <button id="jump-btn" class="jump" type="button" hidden>New events ↓</button>
+      <p id="feed-empty" class="empty">No events yet. Start a run with <code>python3 -m patchpilot fix-local …</code> or start this server with <code>--demo</code>.</p>
+    </section>
+
+    <section class="panel files-panel" aria-labelledby="files-title">
+      <div class="panel-head">
+        <h2 id="files-title">Files the agent touched</h2>
+        <span id="files-count" class="muted small"></span>
+      </div>
+      <ul id="files" class="files"></ul>
+      <p id="files-empty" class="empty">Nothing read yet.</p>
+      <div class="summary-box" id="summary-box" hidden>
+        <h3>Agent's summary</h3>
+        <p id="summary-text"></p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ Row 2: benchmark board ============ -->
+  <section class="panel bench-panel" aria-labelledby="bench-title">
+    <div class="panel-head">
+      <h2 id="bench-title">Benchmark board</h2>
+      <span id="bench-source" class="muted small mono"></span>
+    </div>
+    <div id="bench-empty" class="empty" hidden>No benchmark yet. Run <code>python3 -m patchpilot bench ../bugs</code>.</div>
+    <div class="bench-grid" id="bench-grid">
+      <div class="stat-card">
+        <div class="stat-label">Success rate</div>
+        <div class="stat-big" id="b-rate">–</div>
+        <div class="stat-line" id="b-fixed"></div>
+        <dl class="mini-stats">
+          <div><dt>model</dt><dd id="b-model" class="mono">–</dd></div>
+          <div><dt>avg tries (fixed)</dt><dd id="b-tries">–</dd></div>
+          <div><dt>avg tool calls</dt><dd id="b-calls">–</dd></div>
+          <div><dt>avg seconds</dt><dd id="b-secs">–</dd></div>
+        </dl>
+        <p id="b-note" class="note" hidden></p>
+      </div>
+      <figure class="chart-card">
+        <figcaption>Fixed by mutation operator</figcaption>
+        <div id="chart-op" class="chart" role="img"></div>
+      </figure>
+      <figure class="chart-card">
+        <figcaption>Fixed by seed library</figcaption>
+        <div id="chart-seed" class="chart" role="img"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Row 3: tables ============ -->
+  <section class="grid-tables">
+    <section class="panel" aria-labelledby="bruns-title">
+      <div class="panel-head"><h2 id="bruns-title">Benchmark runs</h2><span class="muted small">click a bug to replay its latest run</span></div>
+      <div class="table-wrap">
+        <table class="table" id="bench-table">
+          <thead><tr><th scope="col">Bug</th><th scope="col">Fixed</th><th scope="col" class="num">Tries</th><th scope="col" class="num">Tool calls</th><th scope="col" class="num">Seconds</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="hist-title">
+      <div class="panel-head"><h2 id="hist-title">Run history</h2><span class="muted small">click a row to replay</span></div>
+      <div class="table-wrap">
+        <table class="table" id="history">
+          <thead><tr><th scope="col">Status</th><th scope="col">Bug</th><th scope="col">Run id</th><th scope="col">Started</th><th scope="col" class="num">Tries</th><th scope="col" class="num">Steps</th><th scope="col" class="num">Time</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Kage · PatchPilot · BugForge · Mission Control</span>
+  <span class="muted">Reads <code>events/*.jsonl</code> and <code>results/bench-*.json</code> · polls every second</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

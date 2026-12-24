@@ -1,0 +1,8 @@
+{"ts":"2026-12-24T08:29:16.948Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"agent","stage":"start","status":"start","detail":"is_prime() says perfect squares like 9 are prime"}
+{"ts":"2026-12-24T08:29:16.950Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"agent","stage":"list_files","status":"ok","detail":"."}
+{"ts":"2026-12-24T08:29:16.951Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"agent","stage":"search_code","status":"ok","detail":"'def is_prime'"}
+{"ts":"2026-12-24T08:29:16.951Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"agent","stage":"read_file","status":"ok","detail":"mathkit/numbers.py lines 1-30"}
+{"ts":"2026-12-24T08:29:16.952Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"agent","stage":"edit_file","status":"ok","detail":"mathkit/numbers.py"}
+{"ts":"2026-12-24T08:29:16.952Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"kage","stage":"run_tests","status":"start","detail":"running tests in the cage"}
+{"ts":"2026-12-24T08:29:17.021Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"kage","stage":"run_tests","status":"ok","detail":"passed in 51 ms"}
+{"ts":"2026-12-24T08:29:17.021Z","run_id":"r-20261224-082916-1539","bug_id":"mathkit-001","component":"agent","stage":"finish","status":"ok","detail":"is_prime() stopped checking divisors one step early (i*i < n), so squares of primes were reported prime. Changed the loop bound to i*i <= n."}
