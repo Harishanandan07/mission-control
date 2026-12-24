@@ -2,7 +2,9 @@
 
 > Live view of PatchPilot runs and benchmark results: every step the AI agent takes, every test run in Kage, every benchmark number.
 
-![Mission Control: a run that was fixed on the second try](docs/screenshots/02-fix-approved.png)
+![Demo: a run that fails its tests, retries and gets FIX APPROVED](docs/demo.gif)
+
+*Replaying `r-20261224-082916-d698` from `sample-data/`, slowed down: a recorded PatchPilot run with the scripted model and tests in Kage.*
 
 Mission Control is the dashboard of a four-project AI bug-fixing pipeline, built from scratch:
 
@@ -186,7 +188,6 @@ shows that file automatically.
 - Batch mode has no events of its own in PatchPilot yet; the "benchmark run" chip is inferred from "this bug is in the benchmark file".
 - Bench rows link to the latest run with the same bug id (the bench file has no run ids).
 - Tested in headless Chrome at 1440×900 and 1280×800; not tested in Firefox or Safari.
-- No demo GIF yet: record one with `python3 server.py --demo` and put it at the top of this README.
 
 ## Interview concepts
 
